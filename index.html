@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KingPig — Babi Mentah, Babi Matang, Masakan Bali & Sei Babi NTT</title>
+  <meta name="description" content="KingPig menyediakan daging babi mentah semua bagian, babi siap matang, masakan Bali, dan sei babi NTT. Pesan lewat WhatsApp.">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/anim.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a href="#beranda" class="brand"><img class="logo-sm" data-logo src="images/logo.png" alt="" onerror="nextLogo(this)"><span>KingPig</span></a>
+  <nav aria-label="Menu utama">
+    <a href="#produk">Produk</a>
+    <a href="#jam">Jam buka</a>
+    <a href="#tentang">Tentang</a>
+    <a href="#kontak">Kontak</a>
+  </nav>
+</header>
+
+<main>
+  <section id="beranda" class="hero">
+    <span class="fl f1" aria-hidden="true">🥓</span><span class="fl f2" aria-hidden="true">🌶️</span>
+    <span class="fl f3" aria-hidden="true">🍖</span><span class="fl f4" aria-hidden="true">🔥</span>
+    <span class="fl f5" aria-hidden="true">🍢</span><span class="fl f6" aria-hidden="true">🥩</span>
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <p class="live"><span class="dot" data-dot></span><span data-status>Memeriksa jam buka...</span></p>
+        <h1>Nikmati <span id="kata" class="kata">Babi Guling</span> khas Bali dan NTT.</h1>
+        <p class="lead">Daging babi mentah semua bagian, babi siap matang, masakan Bali, dan sei babi khas NTT. Buka setiap hari, tanggal merah tetap buka.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#produk">Lihat produk</a>
+          <a class="btn btn-ghost" data-wa href="#" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>
+        </div>
+      </div>
+      <div class="hero-logo" aria-hidden="true">
+        <div class="ring"></div>
+        <img class="logo-big" data-logo src="images/logo.png" alt="Logo KingPig" onerror="nextLogo(this)">
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div class="track"><span>Babi guling</span><b>✦</b><span>Sei babi asap</span><b>✦</b><span>Lawar Bali</span><b>✦</b><span>Iga babi bakar</span><b>✦</b><span>Be celeng base genep</span><b>✦</b><span>Sambal matah</span><b>✦</b><span>Buka setiap hari, tanggal merah tetap buka</span><b>✦</b><span>Babi guling</span><b>✦</b><span>Sei babi asap</span><b>✦</b><span>Lawar Bali</span><b>✦</b><span>Iga babi bakar</span><b>✦</b><span>Be celeng base genep</span><b>✦</b><span>Sambal matah</span><b>✦</b><span>Buka setiap hari, tanggal merah tetap buka</span><b>✦</b></div></div>
+
+  <section id="produk" class="section">
+    <div class="wrap">
+      <h2>Produk kami</h2>
+      <div class="tools">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Kategori produk"></div>
+        <input id="search" type="search" placeholder="Cari di kategori ini" aria-label="Cari produk">
+      </div>
+      <div id="grid" class="grid" aria-live="polite"></div>
+      <p id="empty" class="empty" hidden>Produk tidak ditemukan. Coba kata lain, atau tanya langsung lewat WhatsApp.</p>
+    </div>
+  </section>
+
+  <section id="jam" class="section hours">
+    <div class="wrap hours-grid">
+      <div>
+        <h2>Jam buka</h2>
+        <p class="status-line"><span class="dot" data-dot></span><span data-status>Memeriksa jam buka...</span></p>
+        <ul class="times">
+          <li><span>Senin sampai Minggu</span><strong class="jam-text"></strong></li>
+          <li><span>Tanggal merah dan libur nasional</span><strong class="jam-text"></strong></li>
+        </ul>
+        <p class="note">Kami tetap buka di tanggal merah. Untuk pesanan acara besar, pesan lebih awal lewat WhatsApp.</p>
+      </div>
+      <div class="clock" aria-label="Jam sekarang di WIB">
+        <div class="clock-time" id="clock">--:--:--</div>
+        <div class="clock-date" id="clock-date"></div>
+        <div class="bar"><i id="detik"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="tentang" class="section about">
+    <div class="wrap two">
+      <div>
+        <h2>Tentang KingPig</h2>
+        <p>KingPig adalah usaha olahan babi yang menyediakan daging mentah dari semua bagian dan masakan siap santap. Menu kami berakar pada masakan Bali, ditambah sei babi dan hidangan khas NTT.</p>
+      </div>
+      <ul class="points">
+        <li><strong>Semua bagian tersedia.</strong> Dari paha, samcan, dan iga sampai kepala, kaki, dan jeroan.</li>
+        <li><strong>Siap matang.</strong> Tinggal hangatkan dan sajikan, cocok untuk acara.</li>
+        <li><strong>Rasa daerah.</strong> Bumbu base genep Bali dan pengasapan sei ala NTT.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="kontak" class="section contact">
+    <div class="wrap">
+      <h2>Pesan sekarang</h2>
+      <p>Kirim pesan ke WhatsApp untuk cek stok, harga, dan jadwal pengantaran. Pembayaran diatur langsung bersama admin.</p>
+      <div class="social">
+        <a class="soc wa" data-wa href="#" target="_blank" rel="noopener" aria-label="WhatsApp KingPig">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.03-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.9c-.2 0-.5.07-.76.35-.26.28-1 1-1 2.43s1.03 2.8 1.18 3c.14.2 2 3.2 4.95 4.36 2.45.96 2.95.77 3.48.72.53-.05 1.7-.7 1.95-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.2-.55-.34-.28-.15-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.9 1.12-.17.2-.33.22-.62.07-.29-.14-1.2-.44-2.29-1.41-.85-.76-1.42-1.7-1.59-1.98-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.5.14-.17.19-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.64-1.58-.88-2.16-.23-.56-.47-.48-.64-.49h-.55Z"/></svg>
+          <span>WhatsApp</span>
+        </a>
+        <a class="soc ig" data-ig href="#" target="_blank" rel="noopener" aria-label="Instagram KingPig">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 2h9A5.5 5.5 0 0 1 22 7.5v9a5.5 5.5 0 0 1-5.5 5.5h-9A5.5 5.5 0 0 1 2 16.5v-9A5.5 5.5 0 0 1 7.5 2Zm0 1.8A3.7 3.7 0 0 0 3.8 7.5v9a3.7 3.7 0 0 0 3.7 3.7h9a3.7 3.7 0 0 0 3.7-3.7v-9a3.7 3.7 0 0 0-3.7-3.7h-9ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4Zm5.2-2.6a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4Z"/></svg>
+          <span>Instagram</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <span>© <span id="year"></span> KingPig. Semua hak dilindungi.</span>
+    <span>Babi mentah · Babi matang · Masakan Bali · Sei babi NTT</span>
+  </div>
+</footer>
+
+<a class="float-wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Chat WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.9L2 22l5.25-1.38A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 1 1-4.3 15l-.3-.18-3.1.82.83-3.03-.2-.31A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.9c-.2 0-.5.07-.76.35-.26.28-1 1-1 2.43s1.03 2.8 1.18 3c.14.2 2 3.2 4.95 4.36 2.45.96 2.95.77 3.48.72.53-.05 1.7-.7 1.95-1.37.24-.67.24-1.25.17-1.37-.07-.12-.26-.2-.55-.34-.28-.15-1.7-.84-1.96-.93-.26-.1-.45-.14-.64.14-.19.29-.74.93-.9 1.12-.17.2-.33.22-.62.07-.29-.14-1.2-.44-2.29-1.41-.85-.76-1.42-1.7-1.59-1.98-.17-.29-.02-.44.12-.58.13-.13.29-.34.43-.5.14-.17.19-.29.29-.48.1-.2.05-.36-.02-.5-.07-.15-.64-1.58-.88-2.16-.23-.56-.47-.48-.64-.49h-.55Z"/></svg>
+</a>
+
+<script src="js/products.js"></script>
+<script src="js/script.js"></script>
+</body>
+</html>

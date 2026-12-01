@@ -1,0 +1,87 @@
+/* Animasi & tampilan baru KingPig */
+.brand{display:flex;align-items:center;gap:.6rem}
+.logo-sm{height:38px;width:auto;border-radius:6px}
+.logo-sm.gone,.logo-big.gone{display:none}
+
+.hero{position:relative;overflow:hidden;background:radial-gradient(circle at 80% 30%,#CF3A2F 0,var(--sambal) 45%,#7E1710 100%)}
+.hero-grid{position:relative;z-index:2;display:grid;grid-template-columns:1.3fr 1fr;gap:2rem;align-items:center}
+.hero h1{max-width:none;font-size:clamp(2.1rem,5vw,3.8rem)}
+.hero .lead{max-width:52ch;margin:1.2rem 0 1.8rem;font-size:1.1rem;opacity:.95}
+.kata{display:inline-block;color:var(--kunyit);animation:ganti .5s ease}
+@keyframes ganti{from{opacity:0;transform:translateY(.5em)}to{opacity:1;transform:none}}
+
+.live,.status-line{display:inline-flex;align-items:center;gap:.6rem;font-weight:700;margin-bottom:1rem}
+.live{background:rgba(0,0,0,.28);padding:.45rem 1rem;border-radius:999px}
+.dot{width:12px;height:12px;border-radius:50%;background:#9a9a9a;flex:none}
+.dot.buka{background:#3CE07B;animation:denyut 1.2s infinite}
+.dot.tutup{background:#FF5A4F}
+@keyframes denyut{0%{box-shadow:0 0 0 0 rgba(60,224,123,.8)}100%{box-shadow:0 0 0 14px rgba(60,224,123,0)}}
+
+.hero-logo{position:relative;display:grid;place-items:center;min-height:300px}
+.logo-big{width:min(260px,60%);height:auto;position:relative;z-index:2;animation:melayang 3s ease-in-out infinite;filter:drop-shadow(0 12px 18px rgba(0,0,0,.4))}
+.ring{position:absolute;width:min(340px,85%);aspect-ratio:1;border-radius:50%;border:3px dashed var(--kunyit);animation:putar 14s linear infinite}
+@keyframes melayang{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
+@keyframes putar{to{transform:rotate(360deg)}}
+
+.fl{position:absolute;bottom:-60px;font-size:2rem;opacity:.55;z-index:1;animation:naik 9s linear infinite}
+.f1{left:6%;animation-delay:0s}.f2{left:22%;animation-delay:2s;font-size:1.6rem}.f3{left:40%;animation-delay:4s}
+.f4{left:58%;animation-delay:1s;font-size:2.4rem}.f5{left:74%;animation-delay:5s}.f6{left:90%;animation-delay:3s}
+@keyframes naik{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.6}100%{transform:translateY(-640px) rotate(360deg);opacity:0}}
+
+.marquee{background:var(--kunyit);color:var(--arang);overflow:hidden;white-space:nowrap;padding:.8rem 0;font-family:var(--font-head);font-weight:800;font-size:1.2rem}
+.track{display:inline-flex;gap:1.6rem;animation:jalan 28s linear infinite;will-change:transform}
+.track b{color:var(--sambal)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes jalan{to{transform:translateX(-50%)}}
+
+.hours{background:#F4EBE0}
+.hours-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:2.5rem;align-items:center}
+.status-line{font-size:1.1rem}
+.times{list-style:none;display:grid;gap:.8rem;margin:.5rem 0 1rem}
+.times li{display:flex;justify-content:space-between;gap:1rem;padding:.9rem 1.1rem;background:#fff;border:1px solid var(--garis);border-left:5px solid var(--sambal);border-radius:8px}
+.note{color:var(--abu);max-width:55ch}
+.clock{background:var(--arang);color:#fff;border-radius:14px;padding:2rem 1.5rem;text-align:center}
+.clock-time{font-family:var(--font-head);font-weight:800;font-size:clamp(2.4rem,7vw,3.6rem);font-variant-numeric:tabular-nums;color:var(--kunyit)}
+.clock-date{opacity:.85;margin:.3rem 0 1.2rem}
+.bar{height:8px;background:rgba(255,255,255,.18);border-radius:99px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--sambal);border-radius:99px;transition:width .95s linear}
+
+.float-wa{animation:getar 2.4s infinite}
+@keyframes getar{0%,86%,100%{transform:scale(1)}90%{transform:scale(1.18) rotate(-10deg)}94%{transform:scale(1.18) rotate(10deg)}}
+
+/* ===== Animasi tampilan produk ===== */
+.card{transition:transform .35s ease,box-shadow .35s ease,border-color .35s ease}
+.thumb img{transition:transform .6s ease}
+.card:hover{transform:translateY(-8px);box-shadow:0 16px 30px rgba(36,25,21,.16);border-color:var(--kunyit)}
+.card:hover .thumb img{transform:scale(1.08)}
+.card h3{transition:color .25s ease}
+.card:hover h3{color:var(--sambal)}
+.order{transition:background .2s ease,transform .2s ease}
+.card:hover .order{transform:scale(1.03)}
+.order:active{transform:scale(.97)}
+
+/* muncul berurutan, hanya saat grid diberi class "anim" */
+.grid.anim .card{animation:kartuMuncul .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i,0) * 70ms)}
+@keyframes kartuMuncul{
+  from{opacity:0;transform:translateY(36px) scale(.94)}
+  to{opacity:1;transform:none}
+}
+
+#produk h2{animation:kartuMuncul .7s ease both}
+.tab{transition:background .25s ease,color .25s ease,transform .2s ease}
+.tab:hover{transform:translateY(-2px)}
+.tab:active{transform:scale(.95)}
+.tab[aria-selected="true"]{animation:tabPop .35s ease}
+@keyframes tabPop{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
+
+@media(max-width:760px){
+  .hero-grid,.hours-grid{grid-template-columns:1fr}
+  .hero-logo{min-height:240px;order:-1}
+  .logo-sm{height:30px}
+}
+@media(prefers-reduced-motion:reduce){
+  .fl,.ring,.logo-big,.track,.dot.buka,.float-wa,.kata{animation:none}
+  .fl{display:none}
+  .grid.anim .card,#produk h2,.tab[aria-selected="true"]{animation:none}
+  .card,.card:hover,.card:hover .thumb img,.card:hover .order{transition:none;transform:none}
+}
